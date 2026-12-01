@@ -1,0 +1,19 @@
+/* Lettertypen van de game, meegeleverd in assets/fonts. Er gaat geen verzoek naar Google Fonts,
+   zodat het IP-adres van een speler niet bij Google terechtkomt.
+   Beide lettertypen vallen onder de SIL Open Font License (zie assets/fonts).
+   Figtree: zet Figtree-latin.woff2 in assets/fonts (zie assets/fonts/README.md). Ontbreekt het bestand,
+   dan halen tools/build-site.mjs en tools/bundle.mjs deze regel weg en vallen de koppen terug op het systeemlettertype. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-latin.woff") format("woff");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/Figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}

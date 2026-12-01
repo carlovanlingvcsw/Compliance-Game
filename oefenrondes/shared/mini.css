@@ -2,7 +2,7 @@
    Zelfde beeldtaal als de Orion-levels: VCSW-blauw op diep ruimteblauw, Figtree voor koppen,
    Source Sans 3 voor tekst. Alleen deze file plus mini.js zijn nodig; elk spel zet zijn eigen
    speelveld in #stage. */
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+@import url("../../assets/css/fonts.css");
 
 :root {
   --b50: #eaf8ff; --b100: #d3efff; --b200: #a1deff; --b300: #67caff; --b400: #15aaff; --b500: #008be5;

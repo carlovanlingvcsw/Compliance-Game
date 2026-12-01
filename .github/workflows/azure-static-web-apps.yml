@@ -1,0 +1,65 @@
+# Publiceert de game naar Azure Static Web Apps.
+# Een push naar main zet de site live. Een pull request naar main krijgt een eigen previewadres.
+#
+# Nodig in GitHub (Settings, Secrets and variables, Actions):
+#   secret   AZURE_STATIC_WEB_APPS_API_TOKEN   het deployment token van de Static Web App
+#   variable AZURE_TENANT_ID                   de map-ID (tenant-ID) van de VCSW-tenant
+# Zolang AZURE_TENANT_ID niet is ingevuld, slaat de workflow het publiceren over.
+name: Publiceer naar Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publiceren:
+    name: Site samenstellen en publiceren
+    if: vars.AZURE_TENANT_ID != '' && (github.event_name != 'pull_request' || github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Site samenstellen
+        run: node tools/build-site.mjs
+        env:
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+
+      - name: Publiceren
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: site
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true
+
+  preview_opruimen:
+    name: Previewadres opruimen
+    if: vars.AZURE_TENANT_ID != '' && github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preview sluiten
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
