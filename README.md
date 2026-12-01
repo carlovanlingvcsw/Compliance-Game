@@ -98,7 +98,22 @@ Wil je het spel als één bestand versturen of in een leeromgeving zetten:
 npm run bundle
 ```
 
-Het resultaat staat in `dist/AVG-game_Ruimtestation_Orion.html` (ongeveer 7,4 MB), met de oefenrondes erin. Het werkt met dubbelklikken en zonder internet; alleen de lettertypen komen dan uit het systeem. De map `dist/` gaat niet mee naar GitHub.
+Het resultaat staat in `dist/AVG-game_Ruimtestation_Orion.html` (ongeveer 8,9 MB), met de oefenrondes en de lettertypen erin. Het werkt met dubbelklikken en zonder internet. Met `node tools/bundle.mjs --en` maak je de Engelse versie, `dist/GDPR-game_Space_Station_Orion.html`. De map `dist/` gaat niet mee naar GitHub.
+
+## Engelse versie
+
+De Engelse bestanden (`*.en.js` en `index.en.html`) worden gemaakt uit de Nederlandse bron. Hoe dat werkt staat in `tools/i18n/README.md`.
+
+## Publiceren naar Azure
+
+De workflow `.github/workflows/azure-static-web-apps.yml` publiceert de game naar Azure Static Web Apps bij elke push naar main. Een pull request naar main krijgt een eigen previewadres.
+
+- De workflow draait `node tools/build-site.mjs`. Dat vult de map `site/` met alleen de game in beide talen en `staticwebapp.config.json`.
+- Inloggen is verplicht en alleen accounts uit de VCSW-tenant komen erin. De instellingen staan in `tools/azure/staticwebapp.config.json`.
+- In GitHub zijn nodig: het secret `AZURE_STATIC_WEB_APPS_API_TOKEN` en de variable `AZURE_TENANT_ID`. Zonder die variable slaat de workflow het publiceren over. Zonder geldige tenant stopt de build, zodat de site nooit open komt te staan.
+- Lokaal bekijken: `node tools/build-site.mjs --local` en dan de map `site/` serveren.
+
+De lettertypen staan in `assets/fonts`, zodat er geen verzoek naar Google Fonts gaat. Figtree moet nog worden toegevoegd, zie `assets/fonts/README.md`. Tot dan gebruiken de koppen het systeemlettertype.
 
 ## Wijzigingen
 
@@ -143,7 +158,7 @@ Wijzigingen gaan via een branch en een pull request met review door een collega.
 ## Gebruikte bronnen
 
 - three.js r170, MIT-licentie, zie `assets/vendor/LICENSE-three.txt`.
-- Lettertypen Figtree en Source Sans 3 via Google Fonts (SIL Open Font License).
+- Lettertypen Figtree en Source Sans 3 (SIL Open Font License), meegeleverd in `assets/fonts`.
 - Iconen in de stijl van Lucide (ISC-licentie), als inline SVG in de code.
 - De vormen van het station, ARIA, de planeet en de sterren zijn in code gemaakt. Er worden geen modellen of foto's geladen.
 - De oppervlakken gebruiken acht texturen van ambientCG onder CC0 1.0. Bron, ID en bewerking per textuur staan in `assets/textures/CREDITS.md`.

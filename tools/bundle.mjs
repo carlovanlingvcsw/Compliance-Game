@@ -20,7 +20,20 @@ const safeScript = (js) => js.replace(/<\/script/gi, "<\\/script");
 const inlineImages = (html, prefix) =>
   html.replace(new RegExp(`src="${prefix.replace(/\./g, "\\.")}(assets/img/[^"]+\\.png)"`, "g"), (m, p) => `src="${dataUri(p, "image/png")}"`);
 
-const brand = read("assets/css/vcsw-brand.css");
+// The fonts are baked in as data, so the single file sends nothing to Google Fonts.
+// A font file that is missing (Figtree, see assets/fonts/README.md) is left out and the text falls back to the system font.
+const fontsCss = read("assets/css/fonts.css").replace(/@font-face\s*\{[^}]*\}/g, (rule) => {
+  const m = rule.match(/url\("\.\.\/fonts\/([^"]+)"\)/);
+  if (!m || !fs.existsSync(path.join(root, "assets/fonts", m[1]))) return "";
+  const type = m[1].endsWith(".woff2") ? "font/woff2" : "font/woff";
+  return rule.replace(m[0], `url("${dataUri("assets/fonts/" + m[1], type)}")`);
+});
+const readCss = (p) => {
+  const css = read(p).replace(/@import url\("[^"]*fonts\.css"\);/g, () => fontsCss);
+  if (/@import url\(/.test(css)) throw new Error(`Losse @import in ${p}`);
+  return css;
+};
+const brand = readCss("assets/css/vcsw-brand.css");
 
 // The level list lives in the shell; read it from there so there is one source.
 const shellJs = read(L("assets/js/orion.js"));
@@ -30,7 +43,7 @@ if (srcs.length !== 6) throw new Error(`Verwacht 6 levels, gevonden: ${srcs.leng
 const levelHtml = srcs.map((src) => {
   const dir = path.dirname(src);
   let html = read(src);
-  html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => "<style>\n" + read(path.join(dir, href)) + "\n</style>");
+  html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => "<style>\n" + readCss(path.join(dir, href)) + "\n</style>");
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, s) => "<script>\n" + safeScript(read(path.join(dir, s))) + "\n</script>");
   html = inlineImages(html, "../../");
   if (/href="[^"#:]+\.css"|src="[^":]+\.(js|png)"/.test(html)) throw new Error(`Niet alles ingebakken in ${src}`);
@@ -81,7 +94,7 @@ if (oefenSlugs.length !== 6) throw new Error(`Verwacht 6 oefenrondes, gevonden: 
 const oefenHtml = oefenSlugs.map((slug) => {
   const dir = `oefenrondes/${slug}`;
   let html = read(L(`${dir}/index.html`));
-  html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => "<style>\n" + read(path.join(dir, href)) + "\n</style>");
+  html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => "<style>\n" + readCss(path.join(dir, href)) + "\n</style>");
   html = html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/g, "");
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, s) => "<script>\n" + safeScript(read(path.join(dir, s))) + "\n</script>");
   html = html.replace(/<script type="module" src="([^"]+)"><\/script>/g, (m, s) => {
@@ -103,7 +116,7 @@ let index = read(L("index.html"));
 // The language switch points to the other file. A single bundle has no other file, so the link goes.
 index = index.replace(/<a class="(gate-lang|icon-btn lang)"[^>]*>[^<]*<\/a>\n?\s*/g, "");
 index = swap(index, '<link rel="stylesheet" href="assets/css/vcsw-brand.css">\n<link rel="stylesheet" href="assets/css/orion.css">',
-  "<style>\n" + brand + "\n" + read("assets/css/orion.css") + "\n</style>");
+  "<style>\n" + brand + "\n" + readCss("assets/css/orion.css") + "\n</style>");
 // Gate styles: the hull texture is used many times, so it is baked in once as a custom property.
 const gateCss = ":root { --gate-hull: url(\"" + dataUri("assets/textures/hull_dark/color.jpg", "image/jpeg") + "\"); }\n" +
   read("assets/css/gate.css").replace(/url\("\.\.\/textures\/hull_dark\/color\.jpg"\)/g, "var(--gate-hull)");

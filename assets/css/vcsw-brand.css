@@ -10,12 +10,12 @@
  *   - Where a guide colour fails contrast, the nearest shade from the same palette is
  *     used (see references/web-brand.md, "Accessibility decisions").
  *
- * Fonts: Figtree and Source Sans 3 (SIL Open Font License), from Google Fonts.
+ * Fonts: Figtree and Source Sans 3 (SIL Open Font License), served from assets/fonts via fonts.css.
  * Paste this file into a <style> element, or link it, and build with the classes below.
  * Light and dark follow the reader's system setting; force one with
  * <html data-theme="light"> or <html data-theme="dark">.
  */
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap");
+@import url("fonts.css");
 
 :root {
     /* Brand blue (brand = 400, brand-dark = 950, brand-light = 200, brand-faint = 100) */
