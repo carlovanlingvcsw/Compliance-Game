@@ -1133,3 +1133,12 @@ main, header.bar { transition: opacity .7s 1s; }
 @media (min-width: 1280px) and (max-width: 1599px) { .ms-btn { font-size: .9375rem; padding-inline: 14px; gap: 10px; } }
 @media (max-width: 899px) { .recess { width: calc(var(--door-w) + 8px); } }
 @media (min-width: 1280px) { .pass-card small { white-space: normal; overflow: visible; line-height: 1.2; } }
+
+/* Taalkeuze naast het woordmerk */
+.gate-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(28px, 6vh, 64px); }
+.gate-brand .wordmark { margin-bottom: 0 !important; }
+.gate-lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(161, 222, 255, .35); color: #d3efff; font-weight: 600; text-decoration: none; }
+.gate-lang:hover { border-color: #67caff; background: rgba(10, 109, 190, .25); }
+.gate-lang:focus-visible { outline: 3px solid #67caff; outline-offset: 2px; }
+@media (max-height: 820px) and (min-width: 901px) { .gate-brand { margin-bottom: 24px; } }
+@media (max-width: 900px) { .gate-brand { margin-bottom: 0; } }

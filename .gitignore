@@ -5,3 +5,6 @@ Thumbs.db
 .vscode/
 .claude/settings.local.json
 cook/
+tools/i18n/work/
+tools/i18n/strings.json
+tools/i18n/missing.json

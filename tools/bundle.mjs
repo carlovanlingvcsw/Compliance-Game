@@ -1,11 +1,14 @@
 // Builds one self-contained HTML file of the whole game: station, shell, levels, practice rounds and arcade.
 // Handy for sending by mail or uploading to an LMS. Usage: node tools/bundle.mjs
 // Output: dist/AVG-game_Ruimtestation_Orion.html
+// With --en: the English build (run node tools/i18n/build-en.mjs first), output dist/GDPR-game_Space_Station_Orion.html
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const EN = process.argv.includes("--en");
+const L = (p) => EN ? p.replace(/(index|orion|station)\.(html|js)$/, "$1.en.$2") : p;
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const dataUri = (p, type) => `data:${type};base64,` + fs.readFileSync(path.join(root, p)).toString("base64");
 // A function as replacement keeps "$" in CSS and JS literal.
@@ -20,8 +23,8 @@ const inlineImages = (html, prefix) =>
 const brand = read("assets/css/vcsw-brand.css");
 
 // The level list lives in the shell; read it from there so there is one source.
-const shellJs = read("assets/js/orion.js");
-const srcs = [...shellJs.matchAll(/src: "(levels\/[^"]+\/index\.html)"/g)].map((m) => m[1]);
+const shellJs = read(L("assets/js/orion.js"));
+const srcs = [...shellJs.matchAll(/src: "(levels\/[^"]+\/index(?:\.en)?\.html)"/g)].map((m) => m[1]);
 if (srcs.length !== 6) throw new Error(`Verwacht 6 levels, gevonden: ${srcs.length}`);
 
 const levelHtml = srcs.map((src) => {
@@ -48,7 +51,7 @@ js = swap(js, "f.src = LEVELS[n].src;", `if (LEVELS[n].b64) {
 const modFiles = { three: "assets/vendor/three.module.js" };
 const addonRoot = path.join(root, "assets/vendor/addons");
 for (const dir of fs.readdirSync(addonRoot)) for (const file of fs.readdirSync(path.join(addonRoot, dir))) modFiles[`three/addons/${dir}/${file}`] = `assets/vendor/addons/${dir}/${file}`;
-for (const mod of ["tex.js", "arcade3d.js", "hall.js", "station.js"]) modFiles[`orion/${mod}`] = `assets/js/${mod}`;
+for (const mod of ["tex.js", "arcade3d.js", "hall.js", "station.js"]) modFiles[`orion/${mod}`] = L(`assets/js/${mod}`);
 const resolveId = (from, spec) => spec.startsWith(".") ? path.posix.join(path.posix.dirname(from), spec) : spec;
 const names = (list) => list.split(",").map((x) => x.trim()).filter(Boolean).map((x) => x.split(/\s+as\s+/));
 function linkModule(id) {
@@ -77,7 +80,7 @@ const oefenSlugs = fs.readdirSync(path.join(root, "oefenrondes")).filter((d) => 
 if (oefenSlugs.length !== 6) throw new Error(`Verwacht 6 oefenrondes, gevonden: ${oefenSlugs.length}`);
 const oefenHtml = oefenSlugs.map((slug) => {
   const dir = `oefenrondes/${slug}`;
-  let html = read(`${dir}/index.html`);
+  let html = read(L(`${dir}/index.html`));
   html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => "<style>\n" + read(path.join(dir, href)) + "\n</style>");
   html = html.replace(/<script type="importmap">[\s\S]*?<\/script>\n?/g, "");
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, s) => "<script>\n" + safeScript(read(path.join(dir, s))) + "\n</script>");
@@ -92,10 +95,13 @@ const oefenHtml = oefenSlugs.map((slug) => {
   if (/href="[^"#:]+\.css"|src="[^":]+\.(js|png)"|import\("/.test(html)) throw new Error(`Niet alles ingebakken in ${dir}`);
   return { slug, b64: Buffer.from(html, "utf8").toString("base64") };
 });
-js = swap(js, 'Object.keys(OEFEN).forEach(function (id) { OEFEN[id].src = "oefenrondes/" + id + "/index.html"; });',
-  'Object.keys(OEFEN).forEach(function (id) { OEFEN[id].src = "oefenrondes/" + id + "/index.html"; });\n  var OEFEN_B64 = ' + JSON.stringify(Object.fromEntries(oefenHtml.map((o) => [o.slug, o.b64]))) + ';\n  Object.keys(OEFEN_B64).forEach(function (id) { if (OEFEN[id]) OEFEN[id].b64 = OEFEN_B64[id]; });');
+const oefenLine = `Object.keys(OEFEN).forEach(function (id) { OEFEN[id].src = "oefenrondes/" + id + "/${L("index.html")}"; });`;
+js = swap(js, oefenLine,
+  oefenLine + '\n  var OEFEN_B64 = ' + JSON.stringify(Object.fromEntries(oefenHtml.map((o) => [o.slug, o.b64]))) + ';\n  Object.keys(OEFEN_B64).forEach(function (id) { if (OEFEN[id]) OEFEN[id].b64 = OEFEN_B64[id]; });');
 
-let index = read("index.html");
+let index = read(L("index.html"));
+// The language switch points to the other file. A single bundle has no other file, so the link goes.
+index = index.replace(/<a class="(gate-lang|icon-btn lang)"[^>]*>[^<]*<\/a>\n?\s*/g, "");
 index = swap(index, '<link rel="stylesheet" href="assets/css/vcsw-brand.css">\n<link rel="stylesheet" href="assets/css/orion.css">',
   "<style>\n" + brand + "\n" + read("assets/css/orion.css") + "\n</style>");
 // Gate styles: the hull texture is used many times, so it is baked in once as a custom property.
@@ -108,15 +114,16 @@ for (const set of fs.readdirSync(texRoot)) if (fs.statSync(path.join(texRoot, se
   for (const file of fs.readdirSync(path.join(texRoot, set))) tex[`${set}/${file.replace(".jpg", "")}`] = dataUri(`assets/textures/${set}/${file}`, "image/jpeg");
 for (const file of fs.readdirSync(path.join(root, "assets/hdri"))) if (file.endsWith(".hdr")) tex[`hdri/${file.replace(".hdr", "")}`] = dataUri(`assets/hdri/${file}`, "application/octet-stream");
 index = swap(index, '<script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/", "orion/": "./assets/js/" } }</script>', "");
-index = swap(index, '<script src="assets/js/orion.js"></script>', "<script>window.ORION_TEX = " + JSON.stringify(tex) + ";</script>\n" + '<script src="assets/js/orion.js"></script>');
-index = swap(index, '<script src="assets/js/orion.js"></script>', "<script>\n" + safeScript(js) + "\n</script>");
-index = swap(index, 'var s = document.createElement("script"); s.type = "module"; s.src = "assets/js/station.js";\n    s.onerror = function () { document.documentElement.classList.add("no-3d"); };\n    document.body.appendChild(s);',
+const shellTag = `<script src="${L("assets/js/orion.js")}"></script>`;
+index = swap(index, shellTag, "<script>window.ORION_TEX = " + JSON.stringify(tex) + ";</script>\n" + shellTag);
+index = swap(index, shellTag, "<script>\n" + safeScript(js) + "\n</script>");
+index = swap(index, 'var s = document.createElement("script"); s.type = "module"; s.src = "' + L("assets/js/station.js") + '";\n    s.onerror = function () { document.documentElement.classList.add("no-3d"); };\n    document.body.appendChild(s);',
   'window.__orionStation().catch(function (e) { console.error(e); document.documentElement.classList.add("no-3d"); });');
 index = swap(index, "<script>\n  /* The 3D station", "<script>\n" + safeScript(stationScript) + "\n</script>\n<script>\n  /* The 3D station");
 index = inlineImages(index, "");
 if (/href="[^"#:]+\.css"|src="assets\//.test(index)) throw new Error("Niet alles ingebakken in index.html");
 
-const out = path.join(root, "dist", "AVG-game_Ruimtestation_Orion.html");
+const out = path.join(root, "dist", EN ? "GDPR-game_Space_Station_Orion.html" : "AVG-game_Ruimtestation_Orion.html");
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, index);
 console.log(`Gebundeld: ${path.relative(root, out)} (${Math.round(index.length / 1024)} kB, ${levelHtml.length} levels, ${oefenHtml.length} oefenrondes)`);

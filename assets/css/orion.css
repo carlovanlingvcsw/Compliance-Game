@@ -701,3 +701,6 @@ body.panicking .mission { opacity: 0; }
 /* Narrow screens: a later rule gave the panel 57vw, which left a strip of 220 pixels on a phone. */
 @media (max-width: 899px) { .panel { width: auto; } }
 @media (max-width: 899px) { .toast { padding: 8px 12px; } .toast span { display: none; } }
+
+/* Taalkeuze in de balk */
+a.icon-btn.lang { text-decoration: none; color: inherit; }

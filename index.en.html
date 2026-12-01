@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GDPR game Space Station Orion</title>
+<link rel="stylesheet" href="assets/css/vcsw-brand.css">
+<link rel="stylesheet" href="assets/css/orion.css">
+<link rel="stylesheet" href="assets/css/gate.css">
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/", "orion/": "./assets/js/" } }</script>
+</head>
+<body class="vcsw orion" data-view="home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="boot gate" id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title">
+  <div class="wall" aria-hidden="true"><i class="sidewall"></i><i class="panels"></i><span class="wall-leds"><i></i><i></i><i></i><i></i></span><i class="ceiling"></i><i class="deck"></i><i class="haze h1"></i><i class="haze h2"></i><i class="wall-light"></i><i class="pipes top"></i><i class="pipes low"></i></div>
+  <div class="gate-grid">
+    <div class="gate-copy">
+      <div class="plate-top" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="gate-brand"><img class="wordmark" src="assets/img/vcsw-wordmark-on-dark.png" alt="VCSW"><a class="gate-lang" href="index.html" hreflang="nl" lang="nl">Nederlands</a></div>
+      <h1 id="boot-title">Welcome to Space Station&nbsp;Orion</h1>
+      <p class="gate-lead">You practise how to handle personal data at VCSW. The station is made up. The situations come from your work.</p>
+      <h2 class="gate-h2">This is the idea</h2>
+      <ol class="gate-steps">
+        <li><b>Play six missions</b><span>Each mission belongs to a module of the station and covers one GDPR (AVG) topic.</span></li>
+        <li><b>Score 70 percent per mission</b><span>You choose what to do in situations from work. Good choices earn points.</span></li>
+        <li><b>Finish with your result</b><span>At the end you see how each mission went and what you can still review.</span></li>
+      </ol>
+    </div>
+
+    <div class="door-stage">
+      <i class="recess" aria-hidden="true"></i><i class="lamp l" aria-hidden="true"></i><i class="lamp r" aria-hidden="true"></i><i class="floor" aria-hidden="true"></i><i class="steam l" aria-hidden="true"></i><i class="steam r" aria-hidden="true"></i><i class="spill" aria-hidden="true"></i><i class="streak" aria-hidden="true"></i>
+      <div class="gdoor" id="door">
+        <div class="door-head">
+          <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p id="boot-status" aria-live="polite">The station is being built</p>
+        </div>
+        <div class="bay" id="bay">
+          <svg class="corridor c-back" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><defs>
+              <linearGradient id="cf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b1d3a"/><stop offset="1" stop-color="#2f6fb3"/></linearGradient>
+              <linearGradient id="cc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d1b"/><stop offset="1" stop-color="#1d4a80"/></linearGradient>
+              <linearGradient id="cwl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#081529"/><stop offset="1" stop-color="#2a63a3"/></linearGradient>
+              <linearGradient id="cwr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#081529"/><stop offset="1" stop-color="#2a63a3"/></linearGradient>
+              <radialGradient id="ce" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cbeaff"/><stop offset="1" stop-color="#67caff"/></radialGradient>
+              <radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a1deff" stop-opacity=".5"/><stop offset="1" stop-color="#15aaff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="rb" cx=".5" cy=".52" r=".6"><stop offset=".3" stop-color="#2a5d99"/><stop offset="1" stop-color="#0a1628"/></radialGradient>
+            </defs>
+            <polygon points="0,0 100,0 59,43 41,43" fill="url(#cc)"/>
+            <polygon points="0,100 100,100 59,61 41,61" fill="url(#cf)"/>
+            <polygon points="0,0 41,43 41,61 0,100" fill="url(#cwl)"/>
+            <polygon points="100,0 59,43 59,61 100,100" fill="url(#cwr)"/>
+            <line x1="0.0" y1="100" x2="42.50" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="6.0" y1="100" x2="43.40" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="12.0" y1="100" x2="44.30" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="18.0" y1="100" x2="45.20" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="24.0" y1="100" x2="46.10" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="30.0" y1="100" x2="47.00" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="36.0" y1="100" x2="47.90" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="42.0" y1="100" x2="48.80" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="48.0" y1="100" x2="49.70" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="54.0" y1="100" x2="50.60" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="60.0" y1="100" x2="51.50" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="66.0" y1="100" x2="52.40" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="72.0" y1="100" x2="53.30" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="78.0" y1="100" x2="54.20" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="84.0" y1="100" x2="55.10" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="90.0" y1="100" x2="56.00" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/><line x1="96.0" y1="100" x2="56.90" y2="61.00" stroke="#04101f" stroke-opacity=".7" stroke-width=".6"/>
+            <polygon points="48.6,100 51.4,100 50.25,61.00 49.75,61.00" fill="#cbeaff" fill-opacity=".45"/>
+            <circle cx="50" cy="52" r="24" fill="url(#cg)"/>
+            <polygon points="42.98,43.00 57.02,43.00 59.00,44.98 59.00,59.02 57.02,61.00 42.98,61.00 41.00,59.02 41.00,44.98" fill="url(#ce)"/>
+          </svg>
+          <svg class="corridor c-mid" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><radialGradient id="rbc-mid" cx=".5" cy=".52" r=".6"><stop offset=".3" stop-color="#2a5d99"/><stop offset="1" stop-color="#0a1628"/></radialGradient></defs><path d="M33.23,30.50 L66.77,30.50 L71.50,35.23 L71.50,68.77 L66.77,73.50 L33.23,73.50 L28.50,68.77 L28.50,35.23 Z M34.40,32.00 L65.60,32.00 L70.00,36.40 L70.00,67.60 L65.60,72.00 L34.40,72.00 L30.00,67.60 L30.00,36.40 Z" fill="url(#rbc-mid)" fill-rule="evenodd" fill-opacity=".92"/><polygon points="34.40,32.00 65.60,32.00 70.00,36.40 70.00,67.60 65.60,72.00 34.40,72.00 30.00,67.60 30.00,36.40" fill="none" stroke="#a1deff" stroke-opacity=".7" stroke-width=".35"/><polygon points="33.23,30.50 66.77,30.50 71.50,35.23 71.50,68.77 66.77,73.50 33.23,73.50 28.50,68.77 28.50,35.23" fill="none" stroke="#020814" stroke-opacity=".8" stroke-width=".5"/><rect x="30.15" y="48.80" width="0.53" height="6.40" fill="#eaf8ff" fill-opacity=".85"/><rect x="69.32" y="48.80" width="0.53" height="6.40" fill="#eaf8ff" fill-opacity=".85"/><rect x="47.44" y="32.10" width="5.12" height="0.45" fill="#ffd230" fill-opacity=".6"/><path d="M37.52,36.00 L62.48,36.00 L66.00,39.52 L66.00,64.48 L62.48,68.00 L37.52,68.00 L34.00,64.48 L34.00,39.52 Z M38.39,37.12 L61.61,37.12 L64.88,40.39 L64.88,63.61 L61.61,66.88 L38.39,66.88 L35.12,63.61 L35.12,40.39 Z" fill="url(#rbc-mid)" fill-rule="evenodd" fill-opacity=".92"/><polygon points="38.39,37.12 61.61,37.12 64.88,40.39 64.88,63.61 61.61,66.88 38.39,66.88 35.12,63.61 35.12,40.39" fill="none" stroke="#a1deff" stroke-opacity=".7" stroke-width=".35"/><polygon points="37.52,36.00 62.48,36.00 66.00,39.52 66.00,64.48 62.48,68.00 37.52,68.00 34.00,64.48 34.00,39.52" fill="none" stroke="#020814" stroke-opacity=".8" stroke-width=".5"/><rect x="35.27" y="49.62" width="0.39" height="4.76" fill="#eaf8ff" fill-opacity=".85"/><rect x="64.34" y="49.62" width="0.39" height="4.76" fill="#eaf8ff" fill-opacity=".85"/><rect x="48.10" y="37.22" width="3.81" height="0.34" fill="#ffd230" fill-opacity=".6"/><path d="M40.64,40.00 L59.36,40.00 L62.00,42.64 L62.00,61.36 L59.36,64.00 L40.64,64.00 L38.00,61.36 L38.00,42.64 Z M41.30,40.84 L58.70,40.84 L61.16,43.30 L61.16,60.70 L58.70,63.16 L41.30,63.16 L38.84,60.70 L38.84,43.30 Z" fill="url(#rbc-mid)" fill-rule="evenodd" fill-opacity=".92"/><polygon points="41.30,40.84 58.70,40.84 61.16,43.30 61.16,60.70 58.70,63.16 41.30,63.16 38.84,60.70 38.84,43.30" fill="none" stroke="#a1deff" stroke-opacity=".7" stroke-width=".35"/><polygon points="40.64,40.00 59.36,40.00 62.00,42.64 62.00,61.36 59.36,64.00 40.64,64.00 38.00,61.36 38.00,42.64" fill="none" stroke="#020814" stroke-opacity=".8" stroke-width=".5"/><rect x="38.99" y="50.21" width="0.30" height="3.57" fill="#eaf8ff" fill-opacity=".85"/><rect x="60.71" y="50.21" width="0.30" height="3.57" fill="#eaf8ff" fill-opacity=".85"/><rect x="48.57" y="40.94" width="2.86" height="0.25" fill="#ffd230" fill-opacity=".6"/></svg>
+          <svg class="corridor c-front" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><radialGradient id="rbc-front" cx=".5" cy=".52" r=".6"><stop offset=".3" stop-color="#2a5d99"/><stop offset="1" stop-color="#0a1628"/></radialGradient></defs><path d="M11.00,2.00 L89.00,2.00 L100.00,13.00 L100.00,91.00 L89.00,102.00 L11.00,102.00 L0.00,91.00 L0.00,13.00 Z M13.73,5.50 L86.27,5.50 L96.50,15.73 L96.50,88.27 L86.27,98.50 L13.73,98.50 L3.50,88.27 L3.50,15.73 Z" fill="url(#rbc-front)" fill-rule="evenodd" fill-opacity=".92"/><polygon points="13.73,5.50 86.27,5.50 96.50,15.73 96.50,88.27 86.27,98.50 13.73,98.50 3.50,88.27 3.50,15.73" fill="none" stroke="#a1deff" stroke-opacity=".7" stroke-width=".35"/><polygon points="11.00,2.00 89.00,2.00 100.00,13.00 100.00,91.00 89.00,102.00 11.00,102.00 0.00,91.00 0.00,13.00" fill="none" stroke="#020814" stroke-opacity=".8" stroke-width=".5"/><rect x="3.65" y="44.56" width="1.23" height="14.88" fill="#eaf8ff" fill-opacity=".85"/><rect x="95.12" y="44.56" width="1.23" height="14.88" fill="#eaf8ff" fill-opacity=".85"/><rect x="44.05" y="5.60" width="11.90" height="1.05" fill="#ffd230" fill-opacity=".6"/><path d="M20.36,14.00 L79.64,14.00 L88.00,22.36 L88.00,81.64 L79.64,90.00 L20.36,90.00 L12.00,81.64 L12.00,22.36 Z M22.43,16.66 L77.57,16.66 L85.34,24.43 L85.34,79.57 L77.57,87.34 L22.43,87.34 L14.66,79.57 L14.66,24.43 Z" fill="url(#rbc-front)" fill-rule="evenodd" fill-opacity=".92"/><polygon points="22.43,16.66 77.57,16.66 85.34,24.43 85.34,79.57 77.57,87.34 22.43,87.34 14.66,79.57 14.66,24.43" fill="none" stroke="#a1deff" stroke-opacity=".7" stroke-width=".35"/><polygon points="20.36,14.00 79.64,14.00 88.00,22.36 88.00,81.64 79.64,90.00 20.36,90.00 12.00,81.64 12.00,22.36" fill="none" stroke="#020814" stroke-opacity=".8" stroke-width=".5"/><rect x="14.81" y="46.35" width="0.93" height="11.31" fill="#eaf8ff" fill-opacity=".85"/><rect x="84.26" y="46.35" width="0.93" height="11.31" fill="#eaf8ff" fill-opacity=".85"/><rect x="45.48" y="16.76" width="9.05" height="0.80" fill="#ffd230" fill-opacity=".6"/><path d="M27.77,23.50 L72.23,23.50 L78.50,29.77 L78.50,74.23 L72.23,80.50 L27.77,80.50 L21.50,74.23 L21.50,29.77 Z M29.33,25.50 L70.67,25.50 L76.50,31.33 L76.50,72.67 L70.67,78.50 L29.33,78.50 L23.50,72.67 L23.50,31.33 Z" fill="url(#rbc-front)" fill-rule="evenodd" fill-opacity=".92"/><polygon points="29.33,25.50 70.67,25.50 76.50,31.33 76.50,72.67 70.67,78.50 29.33,78.50 23.50,72.67 23.50,31.33" fill="none" stroke="#a1deff" stroke-opacity=".7" stroke-width=".35"/><polygon points="27.77,23.50 72.23,23.50 78.50,29.77 78.50,74.23 72.23,80.50 27.77,80.50 21.50,74.23 21.50,29.77" fill="none" stroke="#020814" stroke-opacity=".8" stroke-width=".5"/><rect x="23.64" y="47.76" width="0.70" height="8.48" fill="#eaf8ff" fill-opacity=".85"/><rect x="75.66" y="47.76" width="0.70" height="8.48" fill="#eaf8ff" fill-opacity=".85"/><rect x="46.61" y="25.60" width="6.79" height="0.60" fill="#ffd230" fill-opacity=".6"/></svg>
+          <div class="leaf left" aria-hidden="true"><i class="port"></i><i class="stencil">Airlock A1</i><i class="grip"></i><i class="inset"></i><i class="vent"></i><i class="hazard"></i></div>
+          <div class="leaf right" aria-hidden="true"><i class="port"></i><i class="stencil">Arrivals hall</i><i class="grip"></i><i class="inset"></i><i class="vent"></i><i class="hazard"></i></div>
+          <i class="seam" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><i class="flood" aria-hidden="true"></i><span class="lockring" aria-hidden="true"><i class="hub"></i></span>
+
+        </div>
+      </div>
+      <div class="reader" id="reader"><div class="term-top" aria-hidden="true"><i class="led"></i><span>Pass reader A1</span></div><i class="screw s1" aria-hidden="true"></i><i class="screw s2" aria-hidden="true"></i><i class="screw s3" aria-hidden="true"></i><i class="screw s4" aria-hidden="true"></i>
+                        <div class="reader-step" data-step="start">
+              <div class="reader-head">
+                <span class="reader-icon" aria-hidden="true"><i class="scan"></i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3"/><path d="M14.5 10h3.5"/><path d="M14.5 13.5h2.5"/></svg></span>
+                <div><h2>Hold your pass to the reader</h2><p>Data Watch Orion</p></div>
+              </div>
+              <div class="boot-bar" id="boot-bar" role="progressbar" aria-label="Loading the station" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+              <button type="button" class="ms-btn" id="gate-ms" disabled>
+                <svg class="ms-logo" viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="10" height="10" fill="#f25022"/><rect x="11" y="0" width="10" height="10" fill="#7fba00"/><rect x="0" y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>
+                <span>Sign in with Microsoft</span>
+              </button>
+              <p class="reader-note">Demo: next you choose a made-up pass. In the final version you sign in here with your VCSW account.</p>
+            </div>
+            <div class="reader-step" data-step="pick" hidden>
+              <div class="pick-head"><h2 id="pick-title">Choose your pass</h2><button type="button" class="pick-back" id="pick-back">Back</button></div>
+              <ul class="passes" id="passes" aria-labelledby="pick-title"></ul>
+              <p class="reader-note">Made-up accounts for the demo.</p>
+            </div>
+            <div class="reader-step" data-step="ok" hidden>
+              <span class="ok-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <h2 id="ok-title">Access granted</h2>
+              <p id="ok-name"></p>
+            </div>
+          </div>
+      <i class="pillar l" aria-hidden="true"></i><i class="pillar r" aria-hidden="true"></i><i class="floor-glow" aria-hidden="true"></i><i class="reflect" aria-hidden="true"></i>
+    </div>
+
+    <ul class="gate-facts">
+      <li><span class="fi blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><b>Score</b><span>70 percent passes the mission.</span></div></li>
+      <li><span class="fi green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><div><b>Shield</b><span>Every mistake costs shield.</span></div></li>
+      <li><span class="fi amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span><div><b>Crystals</b><span>For right answers.</span></div></li>
+      <li><span class="fi blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Time</b><span>The Time pressure button turns clocks off.</span></div></li>
+    </ul>
+    <p class="gate-note">Prototype with fictitious names and data. The content awaits approval by the privacy officer. Your progress stays in this browser only.</p>
+  </div>
+  <div class="vcsw-sr-only"><label for="boot-user">Account (demo)</label><select id="boot-user" tabindex="-1"></select><button type="button" id="boot-go" tabindex="-1" disabled>Sign in</button></div>
+</div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="sky-bg" aria-hidden="true"></div>
+
+<header class="bar">
+  <button type="button" class="brand" id="home-btn" aria-label="To the station overview">
+    <img class="wordmark" src="assets/img/vcsw-wordmark-on-dark.png" alt="">
+    <span class="brand-name">Space Station Orion</span>
+  </button>
+  <nav class="route" aria-label="Mission route"><ol id="route"></ol></nav>
+  <div class="meters">
+    <div class="meter"><span>XP</span><b id="xp">0</b></div>
+    <div class="meter combo" id="combo"><span>Combo</span><b>×1</b><div class="pips" aria-hidden="true"></div></div>
+    <button class="icon-btn" id="open-trophies" type="button"><svg class="vcsw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg><span class="lbl">Achievements</span> <span class="count" id="badgecount">0/14</span></button>
+    <button class="icon-btn" id="admin-btn" type="button" hidden>Admin</button>
+    <button class="icon-btn" id="user-btn" type="button" aria-label="Switch account"></button>
+    <a class="icon-btn lang" href="index.html" hreflang="nl" lang="nl">Nederlands</a>
+    <button class="icon-btn" id="calm" type="button" aria-pressed="false">Time pressure on</button>
+    <button class="icon-btn" id="sound" type="button" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="home" id="home" aria-labelledby="home-title">
+    <div class="home-copy">
+      <h1 id="home-title">Space Station Orion</h1>
+      <p class="lead">Choose a module on the station, or start at the arrivals hall.</p>
+      <div class="map-card">
+        <div class="map-head"><h2>Station map</h2><span id="progress"></span></div>
+        <ol class="map" id="map"></ol>
+        <button type="button" class="go" id="start">Start the mission</button>
+        <p class="note note-3d" role="status">The 3D view of the station can't start here. The game works the same otherwise.</p>
+        <p class="note">Prototype with fictitious names and data. Answers, steps and deadlines await approval by the privacy officer.</p>
+      </div>
+    </div>
+    <div class="hotspots" id="hotspots"></div>
+  </section>
+
+  <section class="admin" id="admin" hidden tabindex="-1" aria-labelledby="ad-title">
+    <div class="ad-wrap">
+      <div class="ad-head"><div><h1 id="ad-title">Admin: progress per colleague</h1><p>Who has completed the GDPR training, per label and per department.</p></div><button class="icon-btn" id="ad-close" type="button">Back to the station</button></div>
+      <div class="vcsw-alert" role="note"><div><p class="vcsw-alert-title">Demo with made-up colleagues</p><p class="vcsw-alert-text">All names, departments and scores on this page are fictitious test data. This overview shows who still has to do the training. It is not an assessment of people. In the final version this page can only be opened after signing in with a Microsoft account.</p></div></div>
+      <div class="ad-filters"><label>Label<select id="ad-label"></select></label><label>Department<select id="ad-dept"></select></label><label>Status<select id="ad-status"><option value="">All</option><option>Completed</option><option>In progress</option><option>Not started</option></select></label><p id="ad-count" aria-live="polite"></p></div>
+      <div class="ad-sum"><section aria-labelledby="ad-l"><h2 id="ad-l">Per label</h2><div id="ad-by-label"></div></section><section aria-labelledby="ad-d"><h2 id="ad-d">Per department</h2><div id="ad-by-dept"></div></section></div>
+      <div class="ad-table"><table><caption class="vcsw-sr-only">Progress per colleague, sorted by name</caption><thead><tr><th scope="col">Name</th><th scope="col">Label</th><th scope="col">Department</th><th scope="col">Status</th><th scope="col">Missions</th><th scope="col">Knowledge score</th><th scope="col">Last active</th></tr></thead><tbody id="ad-rows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="mission" id="mission" hidden tabindex="-1" aria-labelledby="m-title">
+    <aside class="briefing">
+      <h1 id="m-title"></h1>
+      <p class="mission-of" id="m-place"></p>
+      <div class="aria-line">
+        <span class="aria-face" aria-hidden="true"><i></i></span>
+        <p><b>ARIA</b> <span id="m-aria"></span></p>
+      </div>
+      <div class="steer">
+        <button class="icon-btn" id="to-map" type="button"><svg class="vcsw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Station map</button>
+        <button class="icon-btn" id="prev" type="button"><svg class="vcsw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</button>
+        <button class="icon-btn" id="next" type="button">Next<svg class="vcsw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="icon-btn" id="review" type="button" hidden>Review why <b>0</b></button>
+      </div>
+    </aside>
+    <div class="panel stage" id="stage">
+      <div class="status" id="status" hidden></div>
+      <div class="logbook" id="logbook" hidden tabindex="-1"></div>
+      <div class="fx" id="fx"><div class="vignette" id="vig"></div></div>
+      <div class="arcade" id="arcade" hidden></div>
+    </div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog class="trophies" id="review-dlg" aria-labelledby="rv-title">
+  <div class="tr-head"><div><h2 id="rv-title">Review</h2><p>Answers that were partly right or wrong, with the explanation</p></div><div class="rv-btns"><button class="icon-btn" id="clear-review" type="button">Clear list</button><button class="icon-btn" id="close-review" type="button">Close</button></div></div>
+  <div class="tr-body"></div>
+</dialog>
+<dialog class="trophies" id="trophies" aria-labelledby="tr-title">
+  <div class="tr-head"><div><h2 id="tr-title">Achievements</h2><p>Stars, badges and your best streak</p></div><button class="icon-btn" id="close-trophies" type="button">Close</button></div>
+  <div class="tr-body"></div>
+</dialog>
+
+<script src="assets/js/orion.en.js"></script>
+<script>
+  /* The 3D station loads only when the browser supports WebGL. Add ?3d=uit to the address to play without it. */
+  (function () {
+    var c = document.createElement("canvas"), gl = null;
+    try { gl = c.getContext("webgl2") || c.getContext("webgl"); } catch (e) {}
+    if (!gl || /[?&]3d=uit/.test(location.search)) { document.documentElement.classList.add("no-3d"); return; }
+    var s = document.createElement("script"); s.type = "module"; s.src = "assets/js/station.en.js";
+    s.onerror = function () { document.documentElement.classList.add("no-3d"); };
+    document.body.appendChild(s);
+    /* If the station has not started after ten seconds, play on without it. */
+    setTimeout(function () { if (!window.OrionStation) document.documentElement.classList.add("no-3d"); }, 10000);
+  })();
+</script>
+</body>
+</html>
