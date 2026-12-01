@@ -405,8 +405,9 @@
 
 /* Stift bij hover: een lichte inktvlek op precies het woord dat je zwart maakt, of een lichtere vlek als je het zwart weghaalt */
 .zl-paper:not(.review) .w:hover { background: none; }
-.zl-paper:not(.review) .w:not(.on):hover .k::after { transform: scaleX(1); opacity: .4; transition: none; }
-.zl-paper:not(.review) .w.on:hover .k::after { opacity: .45; }
+.zl-paper:not(.review) .w:not(.on):hover .k::after { transform: scaleX(1); opacity: .22; transition: none; }
+/* Een aangeklikt woord is meteen helemaal zwart, ook als de muis er nog op staat. Een dunne rand laat zien dat je het met nog een klik terugzet. */
+.zl-paper:not(.review) .w.on:hover .k::after { opacity: 1; background: #0b0c10; box-shadow: 0 0 0 2px rgba(103, 202, 255, .55); }
 .zl-paper:not(.review) .w:not(.on):hover { box-shadow: 0 2px 0 #0b0c10; }
 
 /* Controle na versturen: een scanlijn over het papier */
